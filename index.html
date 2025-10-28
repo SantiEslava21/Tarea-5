@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlamourApp - Testimonios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --secondary-color: #ff4081;
+            --text-color: #1e293b;
+            --bg-color: #ffffff;
+            --card-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --accent-color: #f1f5f9;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --gradient: linear-gradient(135deg, #e91e63 0%, #ff4081 100%);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary-color: #ec4899;
+                --secondary-color: #f472b6;
+                --text-color: #f1f5f9;
+                --bg-color: #0f172a;
+                --card-bg: #1e293b;
+                --border-color: #334155;
+                --accent-color: #334155;
+                --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+                --gradient: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 2rem;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(233, 30, 99, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 64, 129, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Estilo Base para Tarjetas */
+        .testimonial-card {
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .profile-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-role {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .testimonial-content {
+            flex: 1;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .quote-icon {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            opacity: 0.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .rating {
+            color: #fbbf24;
+        }
+
+        .source {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Estilos Individuales para Cada Tarjeta */
+
+        /* Tarjeta 1 - Estilo Clásico Elegante */
+        .card-classic {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-left: 4px solid #e91e63;
+        }
+
+        .card-classic .profile-img {
+            border: 3px solid #e91e63;
+        }
+
+        .card-classic .quote-icon {
+            color: #e91e63;
+        }
+
+        /* Tarjeta 2 - Estilo Moderno con Gradiente */
+        .card-modern {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card-modern .profile-img {
+            border: 3px solid white;
+        }
+
+        .card-modern .quote-icon,
+        .card-modern .profile-role,
+        .card-modern .source {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card-modern .testimonial-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Tarjeta 3 - Estilo Minimalista */
+        .card-minimal {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            box-shadow: none;
+        }
+
+        .card-minimal .profile-img {
+            border: 2px solid #e0e0e0;
+        }
+
+        .card-minimal .quote-icon {
+            color: #757575;
+        }
+
+        /* Tarjeta 4 - Estilo Vibrante */
+        .card-vibrant {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            color: #5a5a5a;
+        }
+
+        .card-vibrant .profile-img {
+            border: 3px solid #ff6b6b;
+        }
+
+        .card-vibrant .quote-icon {
+            color: #ff6b6b;
+        }
+
+        .card-vibrant .testimonial-footer {
+            border-top: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        /* Tarjeta 5 - Estilo Lujo Dorado */
+        .card-luxury {
+            background: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+            color: #f1f1f1;
+            border: 1px solid #d4af37;
+        }
+
+        .card-luxury .profile-img {
+            border: 3px solid #d4af37;
+        }
+
+        .card-luxury .quote-icon {
+            color: #d4af37;
+        }
+
+        .card-luxury .rating {
+            color: #d4af37;
+        }
+
+        .card-luxury .testimonial-footer {
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            body {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lo que dicen nuestras clientas</h1>
+            <p class="subtitle">Descubre las experiencias reales de quienes ya usan GlamourApp</p>
+        </header>
+        
+        <div class="testimonials-grid">
+            <!-- Tarjeta 1 - Estilo Clásico Elegante -->
+            <div class="testimonial-card card-classic">
+                <div class="testimonial-header">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Sofía Martínez" class="profile-img">
+                    <div class="profile-info">
+                        <div class="profile-name">Sofía Martínez</div>
+                        <div class="profile-role">Maquilladora Profesional</div>
+                    </div>
+                </div>
+                <div class="testimonial-content">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p>GlamourApp ha revolucionado mi rutina de belleza. Los tutoriales paso a paso me han enseñado técnicas que antes solo conocían los profesionales.</p>
+                </div>
+                <div class="testimonial-footer">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="source">GlamourApp</div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 2 - Estilo Moderno con Gradiente -->
+            <div class="testimonial-card card-modern">
+                <div class="testimonial-header">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Valentina Rodríguez" class="profile-img">
+                    <div class="profile-info">
+                        <div class="profile-name">Valentina Rodríguez</div>
+                        <div class="profile-role">Influencer de Belleza</div>
+                    </div>
+                </div>
+                <div class="testimonial-content">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p>La función de prueba virtual de maquillaje es increíble. Puedo probar looks diferentes sin tener que comprar todos los productos primero.</p>
+                </div>
+                <div class="testimonial-footer">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="source">GlamourApp</div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 3 - Estilo Minimalista -->
+            <div class="testimonial-card card-minimal">
+                <div class="testimonial-header">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Camila López" class="profile-img">
+                    <div class="profile-info">
+                        <div class="profile-name">Camila López</div>
+                        <div class="profile-role">Esteticista</div>
+                    </div>
+                </div>
+                <div class="testimonial-content">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p>Como profesional, recomiendo GlamourApp a todas mis clientas. La sección de cuidado de la piel es especialmente útil con recomendaciones personalizadas.</p>
+                </div>
+                <div class="testimonial-footer">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="source">GlamourApp</div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 4 - Estilo Vibrante -->
+            <div class="testimonial-card card-vibrant">
+                <div class="testimonial-header">
+                    <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Isabella García" class="profile-img">
+                    <div class="profile-info">
+                        <div class="profile-name">Isabella García</div>
+                        <div class="profile-role">Bloguera de Belleza</div>
+                    </div>
+                </div>
+                <div class="testimonial-content">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p>He probado muchas apps de belleza, pero GlamourApp es la más completa. Me encanta la comunidad donde podemos compartir nuestros looks y recibir feedback.</p>
+                </div>
+                <div class="testimonial-footer">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="source">GlamourApp</div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta 5 - Estilo Lujo Dorado -->
+            <div class="testimonial-card card-luxury">
+                <div class="testimonial-header">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Ana Sánchez" class="profile-img">
+                    <div class="profile-info">
+                        <div class="profile-name">Ana Sánchez</div>
+                        <div class="profile-role">Emprendedora</div>
+                    </div>
+                </div>
+                <div class="testimonial-content">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p>Con mi agenda tan ocupada, GlamourApp me ayuda a mantener mi rutina de belleza. Los recordatorios y rutinas rápidas son perfectos para mujeres ocupadas.</p>
+                </div>
+                <div class="testimonial-footer">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="source">GlamourApp</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
